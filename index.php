@@ -1,29 +1,13 @@
 <?php
 
-require 'vendor/autoload.php';
-$dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
-$dotenv->load();
-
 require "functions.php";
+require "Database.php";
 //require "router.php";
-
-class Database {
-    public function query() {
-        $dsn = $_ENV["DB_DSN"];
-        $pdo = new PDO($dsn);
-
-        $statement = $pdo->prepare("select * from posts");
-
-        $statement->execute();
-
-        return $statement->fetchAll(PDO::FETCH_ASSOC);
-    }
-}
 
 $db = new Database();
 
-$posts = $db->query();
+$posts = $db->query("select id from posts")->fetchAll(PDO::FETCH_ASSOC);
 
 foreach ($posts as $post) {
-    echo "<li>" . $post['title'] . "</li>";
+    echo "<li>" . $post['id'] . "</li>";
 }
