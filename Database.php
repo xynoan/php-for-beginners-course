@@ -12,12 +12,12 @@ class Database {
         $this->pdo = new PDO($dsn);
     }
 
-    public function query($query) {
+    public function query($query, $params = []) {
         $pdo  = $this->pdo;
 
         $statement = $pdo->prepare($query);
 
-        $statement->execute();
+        $statement->execute($params);
 
         return $statement;
     }
